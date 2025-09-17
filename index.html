@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICP Briefing Document</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo">
+                <div class="logo-circle"></div>
+            </div>
+            <h1>ICP Briefing Document</h1>
+        </header>
+
+        <main class="main-content">
+            <form id="icpForm" class="icp-form">
+                <!-- Section 1: Basic Information -->
+                <div class="form-section">
+                    <h2>Basic Information</h2>
+                    <div class="form-group">
+                        <label class="form-label" for="your_name">Your Name *</label>
+                        <input type="text" id="your_name" name="your_name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="your_email">Your Email Address *</label>
+                        <input type="email" id="your_email" name="your_email" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="company_name">Your Company Name *</label>
+                        <input type="text" id="company_name" name="company_name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="event_type">Event Type *</label>
+                        <input type="text" id="event_type" name="event_type" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="event_locations">Top 3 locations to host event</label>
+                        <textarea id="event_locations" name="event_locations" class="form-control" rows="3"></textarea>
+                    </div>
+                </div>
+
+                <!-- Section 2: Getting to know your Audience -->
+                <div class="form-section">
+                    <h2>Getting to know your Audience</h2>
+                    
+                    <!-- Seniority Level -->
+                    <div class="form-subsection">
+                        <h3>Seniority Level</h3>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="seniority_level" value="C-Level">
+                                <span class="checkmark"></span>
+                                C-Level
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="seniority_level" value="Vice President">
+                                <span class="checkmark"></span>
+                                Vice President
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="seniority_level" value="Director">
+                                <span class="checkmark"></span>
+                                Director
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="seniority_level" value="Head of">
+                                <span class="checkmark"></span>
+                                Head of
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="seniority_level" value="Manager">
+                                <span class="checkmark"></span>
+                                Manager
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Function/Sub-function -->
+                    <div class="form-subsection">
+                        <h3>Function/Sub-function</h3>
+                        
+                        <div class="function-category">
+                            <h4>Technology & IT</h4>
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="tech_it" value="IT Infrastructure & Cloud">
+                                    <span class="checkmark"></span>
+                                    IT Infrastructure & Cloud
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="tech_it" value="Cybersecurity">
+                                    <span class="checkmark"></span>
+                                    Cybersecurity
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="tech_it" value="DevOps & SRE">
+                                    <span class="checkmark"></span>
+                                    DevOps & SRE
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="tech_it" value="Data & Analytics">
+                                    <span class="checkmark"></span>
+                                    Data & Analytics
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="tech_it" value="AI / ML">
+                                    <span class="checkmark"></span>
+                                    AI / ML
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="tech_it" value="IT Strategy & ENT Architecture">
+                                    <span class="checkmark"></span>
+                                    IT Strategy & ENT Architecture
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="tech_it" value="IT Governance">
+                                    <span class="checkmark"></span>
+                                    IT Governance
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="tech_it" value="Digital Transformation and Innovation">
+                                    <span class="checkmark"></span>
+                                    Digital Transformation and Innovation
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="tech_it" value="Automation">
+                                    <span class="checkmark"></span>
+                                    Automation
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="function-category">
+                            <h4>Product</h4>
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="product" value="Product Management and Development">
+                                    <span class="checkmark"></span>
+                                    Product Management and Development
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="product" value="R&D">
+                                    <span class="checkmark"></span>
+                                    R&D
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="product" value="UX">
+                                    <span class="checkmark"></span>
+                                    UX
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="product" value="Digital Product">
+                                    <span class="checkmark"></span>
+                                    Digital Product
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="function-category">
+                            <h4>Marketing & Customer</h4>
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="marketing_customer" value="Marketing">
+                                    <span class="checkmark"></span>
+                                    Marketing
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="marketing_customer" value="Digital Marketing">
+                                    <span class="checkmark"></span>
+                                    Digital Marketing
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="marketing_customer" value="Ecommerce">
+                                    <span class="checkmark"></span>
+                                    Ecommerce
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="marketing_customer" value="Customer Success - CX & Support">
+                                    <span class="checkmark"></span>
+                                    Customer Success - CX & Support
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="marketing_customer" value="Communications">
+                                    <span class="checkmark"></span>
+                                    Communications
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="marketing_customer" value="Brand">
+                                    <span class="checkmark"></span>
+                                    Brand
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="marketing_customer" value="Event">
+                                    <span class="checkmark"></span>
+                                    Event
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="function-category">
+                            <h4>Core Business Functions</h4>
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="core_business" value="Operations">
+                                    <span class="checkmark"></span>
+                                    Operations
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="core_business" value="Process">
+                                    <span class="checkmark"></span>
+                                    Process
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="core_business" value="Manufacturing">
+                                    <span class="checkmark"></span>
+                                    Manufacturing
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="core_business" value="Legal & Compliance">
+                                    <span class="checkmark"></span>
+                                    Legal & Compliance
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="core_business" value="Sales">
+                                    <span class="checkmark"></span>
+                                    Sales
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="core_business" value="Finance">
+                                    <span class="checkmark"></span>
+                                    Finance
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="core_business" value="Human Resources">
+                                    <span class="checkmark"></span>
+                                    Human Resources
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="core_business" value="Procurement & Supply Chain">
+                                    <span class="checkmark"></span>
+                                    Procurement & Supply Chain
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="core_business" value="Risk & Business Continuity">
+                                    <span class="checkmark"></span>
+                                    Risk & Business Continuity
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="core_business" value="Sustainability & ESG">
+                                    <span class="checkmark"></span>
+                                    Sustainability & ESG
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Problem/Challenge -->
+                <div class="form-section">
+                    <h2>Problem/Challenge</h2>
+                    <div class="form-group">
+                        <label class="form-label" for="problem_challenge">What problem or challenge does your solution help them overcome?</label>
+                        <textarea id="problem_challenge" name="problem_challenge" class="form-control" rows="4"></textarea>
+                    </div>
+                </div>
+
+                <!-- Section 4: Target Companies -->
+                <div class="form-section">
+                    <h2>Target Companies</h2>
+                    
+                    <!-- Revenue -->
+                    <div class="form-subsection">
+                        <h3>Revenue ($)</h3>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="revenue_range" value="1m to 50m">
+                                <span class="checkmark"></span>
+                                1m to 50m
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="revenue_range" value="50m to 100m">
+                                <span class="checkmark"></span>
+                                50m to 100m
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="revenue_range" value="100m to 250m">
+                                <span class="checkmark"></span>
+                                100m to 250m
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="revenue_range" value="250m to 500m">
+                                <span class="checkmark"></span>
+                                250m to 500m
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="revenue_range" value="500m to 1bn">
+                                <span class="checkmark"></span>
+                                500m to 1bn
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="revenue_range" value="1bn to 5bn">
+                                <span class="checkmark"></span>
+                                1bn to 5bn
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="revenue_range" value="5bn+">
+                                <span class="checkmark"></span>
+                                5bn+
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Headcount -->
+                    <div class="form-subsection">
+                        <h3>Headcount</h3>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="headcount_range" value="1-10">
+                                <span class="checkmark"></span>
+                                1-10
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="headcount_range" value="11-50">
+                                <span class="checkmark"></span>
+                                11-50
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="headcount_range" value="51-200">
+                                <span class="checkmark"></span>
+                                51-200
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="headcount_range" value="201-500">
+                                <span class="checkmark"></span>
+                                201-500
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="headcount_range" value="501-1,000">
+                                <span class="checkmark"></span>
+                                501-1,000
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="headcount_range" value="1,001-5,000">
+                                <span class="checkmark"></span>
+                                1,001-5,000
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="headcount_range" value="5,001-10,000">
+                                <span class="checkmark"></span>
+                                5,001-10,000
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="headcount_range" value="10,001+">
+                                <span class="checkmark"></span>
+                                10,001+
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Account Lists -->
+                    <div class="form-subsection">
+                        <h3>Account Lists</h3>
+                        <div class="form-group">
+                            <label class="form-label">Do you have a list of Target Accounts?</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="target_accounts" value="Yes">
+                                    <span class="radio-mark"></span>
+                                    Yes
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="target_accounts" value="No">
+                                    <span class="radio-mark"></span>
+                                    No
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Do you have a list of Exclusion Accounts?</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="exclusion_accounts" value="Yes">
+                                    <span class="radio-mark"></span>
+                                    Yes
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="exclusion_accounts" value="No">
+                                    <span class="radio-mark"></span>
+                                    No
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Industry -->
+                    <div class="form-subsection">
+                        <h3>Industry</h3>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="industry" value="Cross Vertical Excluding Competitors">
+                                <span class="checkmark"></span>
+                                Cross Vertical Excluding Competitors
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="industry" value="Computer Software">
+                                <span class="checkmark"></span>
+                                Computer Software
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="industry" value="Telecommunications">
+                                <span class="checkmark"></span>
+                                Telecommunications
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="industry" value="Financial Services">
+                                <span class="checkmark"></span>
+                                Financial Services
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="industry" value="Healthcare">
+                                <span class="checkmark"></span>
+                                Healthcare
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="industry" value="Life Sciences">
+                                <span class="checkmark"></span>
+                                Life Sciences
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="industry" value="Manufacturing">
+                                <span class="checkmark"></span>
+                                Manufacturing
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="industry" value="Automotive">
+                                <span class="checkmark"></span>
+                                Automotive
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="industry" value="Aviation & Aerospace">
+                                <span class="checkmark"></span>
+                                Aviation & Aerospace
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="industry" value="Defense & Space">
+                                <span class="checkmark"></span>
+                                Defense & Space
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="industry" value="Retail">
+                                <span class="checkmark"></span>
+                                Retail
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="industry" value="FMCG">
+                                <span class="checkmark"></span>
+                                FMCG
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="industry" value="CPG">
+                                <span class="checkmark"></span>
+                                CPG
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="industry" value="Advertising and Media">
+                                <span class="checkmark"></span>
+                                Advertising and Media
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="industry" value="Gaming">
+                                <span class="checkmark"></span>
+                                Gaming
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="industry" value="Oil & Energy">
+                                <span class="checkmark"></span>
+                                Oil & Energy
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="industry" value="Utilities">
+                                <span class="checkmark"></span>
+                                Utilities
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="industry" value="Real Estate">
+                                <span class="checkmark"></span>
+                                Real Estate
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="industry" value="Construction">
+                                <span class="checkmark"></span>
+                                Construction
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="industry" value="Government">
+                                <span class="checkmark"></span>
+                                Government
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="industry" value="Education">
+                                <span class="checkmark"></span>
+                                Education
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="industry" value="Professional Services">
+                                <span class="checkmark"></span>
+                                Professional Services
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 5: Additional Context -->
+                <div class="form-section">
+                    <h2>Additional Context</h2>
+                    <div class="form-group">
+                        <label class="form-label" for="additional_context">Please share additional context on the types of companies you are targeting so we can ensure our focus is aligned with the right organisations.</label>
+                        <textarea id="additional_context" name="additional_context" class="form-control" rows="4"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" id="generatePdf" class="btn btn--primary btn--lg">Generate PDF</button>
+                </div>
+            </form>
+        </main>
+    </div>
+
+    <div id="loadingModal" class="modal hidden">
+        <div class="modal-content">
+            <p>Generating PDF...</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
